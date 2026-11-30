@@ -32,6 +32,12 @@ jobs:
         with:
           go-version-file: go.mod # The Go version to download (if necessary) and use.
 
+      - name: Cache Go modules
+        uses: actions/cache@v4
+        with:
+          path: ~/go/pkg/mod
+          key: ${{ runner.os }}-go-${{ hashFiles('go.mod', 'go.sum') }}
+
       - name: Do sanity checks
         env:
           GH_TOKEN: ${{ github.token }}
@@ -64,6 +70,12 @@ jobs:
         with:
           go-version-file: go.mod # The Go version to download (if necessary) and use.
 
+      - name: Cache Go modules
+        uses: actions/cache@v4
+        with:
+          path: ~/go/pkg/mod
+          key: ${{ runner.os }}-go-${{ hashFiles('go.mod', 'go.sum') }}
+
       - name: Unit tests
         run: make test-unit-coverage
 
@@ -92,6 +104,12 @@ jobs:
       - uses: actions/setup-go@v6
         with:
           go-version-file: go.mod
+
+      - name: Cache Go modules
+        uses: actions/cache@v4
+        with:
+          path: ~/go/pkg/mod
+          key: ${{ runner.os }}-go-${{ hashFiles('go.mod', 'go.sum') }}
 
       - name: Run golangci-lint
         uses: golangci/golangci-lint-action@v9
