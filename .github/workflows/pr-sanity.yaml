@@ -1,3 +1,8 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 1 optimization:
+# - [MEDIUM] Add concurrency group to "pr-sanity.yaml"
+# Estimated savings: ~2 min/run
+#
 # This is a basic workflow to help you get started with Actions
 
 name: Sanity Checks
@@ -17,6 +22,10 @@ on:
   workflow_dispatch:
 
 # A workflow run is made up of one or more jobs that can run sequentially or in parallel
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   # This workflow contains a single job called "build"
   build:
